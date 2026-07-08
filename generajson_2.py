@@ -20,7 +20,8 @@ def procesar_csv(archivo_csv):
     file_c_json='file_c.json'
     file_d_json='file_d.json'
     file_e_json='file_e.json'
-    file_f_json='file_f.json'
+    file_f1_json='file_f1.json'
+    file_f2_json='file_f2.json'
     file_g_json='file_g.json'
     file_h_json='file_h.json'
     file_i_json='file_i.json'
@@ -32,7 +33,8 @@ def procesar_csv(archivo_csv):
     p22p23p24p25=[]
     p26p27p28p29=[]
     p30p31p32p33=[]
-    p34p35p36p37=[]
+    p34p35=[]
+    p36p37=[]
     p38p39p40p41=[]
     p42p43=[]
     p44p45=[]
@@ -45,7 +47,8 @@ def procesar_csv(archivo_csv):
     p22p23p24p25_total=0
     p26p27p28p29_total=0
     p30p31p32p33_total=0
-    p34p35p36p37_total=0
+    p34p35_total=0
+    p36p37_total=0
     p38p39p40p41_total=0
     p42p43_total=0
     p44p45_total=0
@@ -115,9 +118,12 @@ def procesar_csv(archivo_csv):
             if float(fila[2]) <= float(-30.000) and float(fila[2]) >= float(-33.999):
                 p30p31p32p33.append(fila_procesada)
                 p30p31p32p33_total=p30p31p32p33_total+1
-            if float(fila[2]) <= float(-34.000) and float(fila[2]) >= float(-37.999):
-                p34p35p36p37.append(fila_procesada)
-                p34p35p36p37_total=p34p35p36p37_total+1
+            if float(fila[2]) <= float(-34.000) and float(fila[2]) >= float(-35.999):
+                p34p35.append(fila_procesada)
+                p34p35_total=p34p35_total+1
+            if float(fila[2]) <= float(-36.000) and float(fila[2]) >= float(-37.999):
+                p36p37.append(fila_procesada)
+                p36p37_total=p36p37_total+1
             if float(fila[2]) <= float(-38.000) and float(fila[2]) >= float(-41.999):
                 p38p39p40p41.append(fila_procesada)
                 p38p39p40p41_total=p38p39p40p41_total+1
@@ -141,8 +147,10 @@ def procesar_csv(archivo_csv):
         json.dump(p26p27p28p29, jsonfile, indent=4)
     with open(file_e_json, 'w') as jsonfile:
         json.dump(p30p31p32p33, jsonfile, indent=4)
-    with open(file_f_json, 'w') as jsonfile:
-        json.dump(p34p35p36p37, jsonfile, indent=4)
+    with open(file_f1_json, 'w') as jsonfile:
+        json.dump(p34p35, jsonfile, indent=4)
+    with open(file_f2_json, 'w') as jsonfile:
+        json.dump(p36p37, jsonfile, indent=4)
     with open(file_g_json, 'w') as jsonfile:
         json.dump(p38p39p40p41, jsonfile, indent=4)
     with open(file_h_json, 'w') as jsonfile:
@@ -185,7 +193,7 @@ def procesar_csv(archivo_csv):
         salida3='noplotsur2.csv'
         df3.to_csv(salida3)
 
-    total_eventos=p18p19_total+p20p21_total+p22p23p24p25_total+p26p27p28p29_total+p30p31p32p33_total+p34p35p36p37_total+p38p39p40p41_total+p42p43_total+p44p45_total
+    total_eventos=p18p19_total+p20p21_total+p22p23p24p25_total+p26p27p28p29_total+p30p31p32p33_total+p34p35_total+p36p37_total+p38p39p40p41_total+p42p43_total+p44p45_total
     print('Eventos a plotear:', total_eventos)
     if not noplotnor or not noplotsur1 or not noplotsur2:
         if not noplotnor and (noplotsur1 and noplotsur2):

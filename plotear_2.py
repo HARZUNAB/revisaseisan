@@ -140,7 +140,7 @@ def ploteando(archivo_plot, perfil_plot, planta_plot, fuente, percibidos):
                     # Dibuja un círculo en el canvas (perfil) en las coordenadas calculadas
                     canvas.create_oval(x-5, y-5, x+5, y+5, fill=color, outline="black")
                     # Añade texto al mapa (opcional)
-                    canvas.create_text(x, y - 10, text=id, fill="black")
+                    canvas.create_text(x, y - 10, text=id, fill="red")
                     #canvas.create_text(x, y - 10, text=f"({lat_punto:.2f}, {lon_punto:.2f})", fill="black")
                 
                 total_eventos=total_eventos+1
@@ -188,7 +188,7 @@ def ploteando(archivo_plot, perfil_plot, planta_plot, fuente, percibidos):
                 canvas_planta.create_oval(x-5, y-5, x+5, y+5, fill=color, outline="black")
  
                 # Añade texto al mapa (opcional)
-                canvas_planta.create_text(x, y - 10, text=id, fill="black")
+                canvas_planta.create_text(x, y - 10, text=id, fill="red")
                 #canvas.create_text(x, y - 10, text=f"({lat_punto:.2f}, {lon_punto:.2f})", fill="black")
 
             """
@@ -581,7 +581,12 @@ plotear = {
         "perfil"  : "Perf_33.0_-74.640000_-66.500000_250_sm.png",
         "planta"  : "-76.0_-67.0_-36.0_-28.0.png"
     },
-    "file_f.json" : {
+    "file_f1.json" : {
+        "archivo" : "Perfil34.5",
+        "perfil"  : "Perf_34.5_-75.240000_-66.500000_250_sm.png",
+        "planta"  : "-77.0_-68.0_-40.0_-32.0.png"
+    },
+    "file_f2.json" : {
         "archivo" : "Perfil37",
         "perfil"  : "Perf_37.0_-76.200000_-66.500000_250_sm.png",
         "planta"  : "-77.0_-68.0_-40.0_-32.0.png"
